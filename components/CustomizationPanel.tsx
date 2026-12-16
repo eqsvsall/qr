@@ -135,7 +135,7 @@ function CustomizationPanelComponent({ config, onChange }: CustomizationPanelPro
  fontSize: prev.typography?.fontSize ?? 16,
  fontWeight: prev.typography?.fontWeight ?? '800',
  letterSpacing: prev.typography?.letterSpacing ?? 1,
- textTransform: prev.typography?.textTransform ?? '',
+ textTransform: prev.typography?.textTransform ?? 'uppercase',
  fontId: font.id,
  fontFamily: font.family,
  },
@@ -850,7 +850,7 @@ function CustomizationPanelComponent({ config, onChange }: CustomizationPanelPro
  const activeFamily = config.typography?.fontFamily || currentFont.family;
  const activeWeight = config.typography?.fontWeight || '800';
  const activeSpacing = config.typography?.letterSpacing ?? 1;
- const activeTransform = config.typography?.textTransform || '';
+ const activeTransform = config.typography?.textTransform || 'uppercase';
 
  return (
  <div className="bg-[var(--qr-surface)] rounded-xl border border-[var(--qr-border)] p-3.5 shadow-[var(--qr-shadow-sm)] space-y-3">
@@ -957,7 +957,7 @@ function CustomizationPanelComponent({ config, onChange }: CustomizationPanelPro
  <div className="space-y-1">
  <label className="text-[11px] font-semibold text-[var(--qr-text)]">Case Transform</label>
  <div className="flex gap-1">
- {(['', 'capitalize', 'none'] as const).map((t) => (
+ {(['uppercase', 'capitalize', 'none'] as const).map((t) => (
  <button
  key={t}
  type="button"
