@@ -1,1 +1,72 @@
 @import "tailwindcss";
+
+:root {
+  /* surfaces */
+  --qr-bg: #0a0c10;
+  --qr-surface: #14171e;
+  --qr-surface-2: #1c212b;
+
+  /* borders */
+  --qr-border: rgba(255, 255, 255, 0.09);
+  --qr-border-strong: rgba(255, 255, 255, 0.18);
+
+  /* text */
+  --qr-text: #f2f4f7;
+  --qr-text-muted: #9aa3b0;
+  --qr-text-faint: #5d6572;
+
+  /* accent + semantic */
+  --qr-accent: #34d9a6;
+  --qr-accent-soft: rgba(52, 217, 166, 0.14);
+  --qr-danger: #ff5e5b;
+  --qr-info: #5b9bff;
+
+  /* shadows (soft, diffused — replaces the old hard offset shadow) */
+  --qr-shadow-sm: 0 2px 10px -4px rgba(0, 0, 0, 0.55);
+  --qr-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.6);
+  --qr-shadow-lg: 0 28px 64px -18px rgba(0, 0, 0, 0.65);
+
+  --font-ui: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--qr-bg);
+  font-family: var(--font-ui);
+}
+
+.font-sans {
+  font-family: var(--font-ui);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--qr-surface-2);
+  border-radius: 999px;
+  border: 2px solid var(--qr-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
